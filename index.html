@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jeju Trip 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FAFAFA; /* Off-white */
+            --card-bg: #FFFFFF;
+            --text-primary: #333333; /* Charcoal */
+            --text-secondary: #7A7A7A; /* Grey */
+            --accent-blue: #8DA9C4; /* Pale Sea Blue */
+            --accent-grey: #585858; /* Basalt Grey */
+            --highlight-food: #E07A5F; /* Muted Terra Cotta for food */
+            --highlight-shop: #81B29A; /* Muted Green for shopping */
+            --nav-bar-height: 70px;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            padding-bottom: calc(var(--nav-bar-height) + 20px);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 20px;
+            background: transparent;
+        }
+        h1 {
+            font-weight: 300;
+            font-size: 28px;
+            margin: 0;
+            color: var(--accent-grey);
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Tabs Content */
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Day Section */
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            margin-top: 10px;
+        }
+        .day-title { font-size: 20px; font-weight: 500; color: var(--accent-grey); }
+        .weather-badge {
+            background: #EDF2F4;
+            color: var(--accent-blue);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Timeline & Cards */
+        .timeline {
+            padding: 0 20px;
+            border-left: 1px solid #E0E0E0;
+            margin-left: 30px;
+            margin-right: 10px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .card:active { transform: scale(0.98); }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            left: -35px; /* Adjust based on timeline margin */
+            top: 20px;
+            width: 10px;
+            height: 10px;
+            background: var(--bg-color);
+            border: 2px solid var(--accent-blue);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .tag.food { color: var(--highlight-food); background: rgba(224, 122, 95, 0.1); }
+        .tag.sight { color: var(--accent-blue); background: rgba(141, 169, 196, 0.1); }
+        .tag.shop { color: var(--highlight-shop); background: rgba(129, 178, 154, 0.1); }
+        .tag.transport { color: var(--text-secondary); background: #F0F0F0; }
+
+        .place-name {
+            font-size: 17px;
+            font-weight: 500;
+            margin: 0 0 6px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .nav-btn {
+            background: none;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: auto;
+        }
+
+        .guide-tip {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #EEEEEE;
+        }
+        .highlight { color: var(--highlight-food); font-weight: 500; }
+        .must-buy { color: var(--highlight-shop); font-weight: 500; }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 20px;
+        }
+        .tool-card {
+            background: #FFF;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 120px;
+        }
+        .tool-icon { font-size: 24px; margin-bottom: 10px; }
+        .tool-name { font-size: 14px; color: var(--accent-grey); }
+
+        /* Budget Section */
+        .budget-container {
+            background: #FFF;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .budget-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+        .budget-total { font-weight: 500; border-top: 1px solid #eee; padding-top: 10px; margin-top: 10px; color: var(--accent-grey); }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-bar-height);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #F0F0F0;
+            z-index: 100;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            color: #C0C0C0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 33%;
+        }
+        .nav-item.active { color: var(--accent-grey); }
+        .nav-icon { font-size: 20px; margin-bottom: 4px; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>JEJU ISLAND</h1>
+        <div class="subtitle">Winter Road Trip 2026</div>
+    </header>
+
+    <div id="tab-itinerary" class="tab-content active">
+        
+        <div class="day-header">
+            <span class="day-title">Day 01</span>
+            <span class="weather-badge">☁️ 7°C 陰時多雲</span>
+        </div>
+        <div class="timeline">
+            <div class="card">
+                <span class="tag transport">交通</span>
+                <div class="place-name">
+                    機場 / 樂天租車
+                    <a href="https://m.map.naver.com/search2/search.naver?query=Lotte+Rent-a-car+Jeju+Auto+House" target="_blank" class="nav-btn">導航</a>
+                </div>
+                <div class="guide-tip">取車檢查外觀。確認導航設置為英文/中文模式。</div>
+            </div>
+
+            <div class="card">
+                <span class="tag food">午餐</span>
+                <div class="place-name">
+                    Maru 海鮮拉麵
+                    <a href="https://m.map.naver.com/search2/search.naver?query=Jeju+Maru+Seafood+Ramen" target="_blank" class="nav-btn">導航</a>
+                </div>
+                <div class="guide-tip">濟州機場店。推薦 <span class="highlight">綜合海鮮拉麵</span>，湯頭鮮甜。</div>
+            </div>
+
+            <div class="card">
+                <span class="tag food">必訪咖啡廳</span>
+                <div class="place-name">
+                    London Bagel Museum
+                    <a href="https://m.map.naver.com/search2/search.naver?query=London+Bagel+Museum+Jeju" target="_blank" class="nav-btn">導航</a>
+                </div>
+                <div class="place-name" style="margin-top:10px;">
+                    Audrant Bakery
+                    <a href="https://m.map.naver.com/search2/search.naver?query=Audrant+Bakery" target="_blank" class="nav-btn">導航</a>
+                </div>
+                <div class="guide-tip">
+                    1. 貝果人氣極高，建議先抽號碼牌。<br>
+                    2. Audrant 必買 <span class="must-buy">馬農大蒜麵包</span> (Manong Baguette)。
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="tag sight">景點/購物</span>
+                <div class="place-name">
+                    咸德海灘 / Olive Young
+                    <a href="https://m.map.naver.com/search2/search.naver?query=Hamdeok+Beach" target="_blank" class="nav-btn">導航</a>
+                </div>
+                <div class="guide-tip">海水最美的海灘之一。逛逛旁邊的小店，Olive Young 可現場退稅。</div>
+            </div>
+
+            <div class="card">
+                <span class="tag sight">逛街</span>
+                <div class="place-name">
+                    七星街 / 東門市場
+                    <a href="https://m.map.naver.com/search2/search.naver?query=Dongmun+Market" target="_blank" class="nav-btn">導航</a>
+                </div>
+                <div class="guide-tip">東門市場必吃：<span class="highlight">糖餅、橘子麻糬、鮑魚飯捲</span>。</div>
+            </div>
+             <div class="card">
+                <span class="tag food">晚餐</span>
+                <div class="place-name">
+                    Jeju Ttai (제주따이)
+                    <a href="https://m.map.naver.com/search2/search.naver?query=Jeju+Ttai" target="_blank" class="nav-btn">導航</a>
+                </div>
+                <div class="guide-tip">飯店 Check-in 後的晚餐。</div>
+            </div>
+        </div>
+
+        <div class="day-header" style="margin-top: 30px;">
+            <span class="day-title">Day 02</span>
+            <span class="weather-badge">🌤️ 5°C 晴時多雲</span>
+        </div>
+        <div class="timeline">
+            <div class="card">
+                <span class="tag food">早午餐</span>
+                <div class="place-name">
+                    Ollae 麵條 (偶來麵館)
+                    <a href="https://m.map.naver.com/search2/search.naver?query=Ollae+Guksu" target="_blank" class="nav-btn">導航</a>
+                </div>
+                <div class="guide-tip">必點 <span class="highlight">豬肉湯麵</span>，肉量十足，湯頭濃郁。</div>
+            </div>
+
+            <div class="card">
+                <span class="tag sight">自然</span>
+                <div class="place-name">
+                    御里牧 / 1100高地
+                    <a href="https://m.map.naver.com/search2/search.naver?query=1100+Highland" target="_blank" class="nav-btn">導航</a>
+                </div>
+                <div class="guide-tip">自駕必去！冬季若有雪景非常美，注意路面結冰狀況。</div>
+            </div>
+
+            <div class="card">
+                <span class="tag sight">景點</span>
+                <div class="place-name">
+                    天帝淵瀑布
+                    <a href="https://m.map.naver.com/search2/search.naver?query=Cheonjeyeon+Waterfall" target="_blank" class="nav-btn">導航</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="tag food">晚餐</span>
+                <div class="place-name">
+                    熟成到 (Sukseongdo)
+                    <a href="https://m.map.naver.com/search2/search.naver?query=Sukseongdo" target="_blank" class="nav-btn">導航</a>
+                </div>
+                <div class="guide-tip">濟州頂級黑豬肉，強烈建議提早用 CatchTable 預約或現場排隊。</div>
+            </div>
+
+            <div class="card">
+                <span class="tag sight">休閒</span>
+                <div class="place-name">
+                    Hello Kitty 樂園
+                    <a href="https://m.map.naver.com/search2/search.naver?query=Hello+Kitty+Island" target="_blank" class="nav-btn">導航</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="tag food">宵夜</span>
+                <div class="place-name">
+                    BHC 炸雞
+                    <a href="https://m.map.naver.com/search2/search.naver?query=BHC+Chicken" target="_blank" class="nav-btn">導航</a>
+                </div>
+                <div class="guide-tip">推薦 <span class="highlight">Bburinkle (起司粉炸雞)</span> 配起司球。</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-tools" class="tab-content">
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-icon">✈️</div>
+                <div class="tool-name">航班資訊</div>
+                <div style="font-size:10px; color:#999; margin-top:5px;">TPE ⇄ CJU</div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🏨</div>
+                <div class="tool-name">住宿憑證</div>
+                <div style="font-size:10px; color:#999; margin-top:5px;">Check-in: 15:00</div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🆘</div>
+                <div class="tool-name">緊急聯絡</div>
+                <div style="font-size:10px; color:#999; margin-top:5px;">112 / 1330</div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🌤️</div>
+                <div class="tool-name">即時天氣</div>
+                <div style="font-size:10px; color:#999; margin-top:5px;">Naver Weather</div>
+            </div>
+        </div>
+
+        <div class="budget-container">
+            <h3 style="margin-top:0; font-size:16px; color:var(--accent-grey);">💰 預算/記帳</h3>
+            <div class="budget-row">
+                <span>租車 (已付)</span>
+                <span>₩ 150,000</span>
+            </div>
+            <div class="budget-row">
+                <span>加油預算</span>
+                <span>₩ 50,000</span>
+            </div>
+            <div class="budget-row">
+                <span>公費 (餐飲)</span>
+                <span>₩ 300,000</span>
+            </div>
+            <div class="budget-total budget-row">
+                <span>預估總計</span>
+                <span>₩ 500,000</span>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('itinerary', this)">
+            <span class="nav-icon">🗺️</span>
+            <span>行程</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('tools', this)">
+            <span class="nav-icon">🧳</span>
+            <span>工具</span>
+        </button>
+    </nav>
+
+    <script>
+        function switchTab(tabId, btnElement) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Show selected tab
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            // Update nav buttons
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            btnElement.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
